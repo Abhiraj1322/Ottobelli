@@ -18,7 +18,7 @@ const adminRoutes=require("../backend/routes/adminRoutes.js")
 const paymentRoutes=require("../backend/routes/paymentRoutes.js")
 const orderRoutes=require("../backend/routes/orderRoutes.js")
 const syncRoutes=require("./routes/syncRoutes.js")
-
+const Customization=require("../backend/routes/CustmizationSync.js")
 // Connect to MongoDB
 connectDB();
 
@@ -62,6 +62,7 @@ app.use("/api/admin/",adminRoutes)
 app.use("/api/payment", paymentRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/sync", syncRoutes);
+app.use("/api/custom", Customization)
 // Basic Test Route
 app.get('/', (req, res) => {
   res.send('Ottobelli API is running successfully.');

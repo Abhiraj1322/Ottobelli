@@ -1,32 +1,19 @@
 
 const mongoose = require("mongoose");
 
-// Customization option
-const customizationOptionSchema = new mongoose.Schema(
-  {
-    label: { type: String, required: true },
-    image: { type: String, default: "" },
-    description: { type: String, default: "" },
-    priceAdjustment: { type: Number, default: 0 },
-  },
-  { _id: false }
-);
-
-// Customization group
-const customizationGroupSchema = new mongoose.Schema(
-  {
-    section: { type: String, required: true },
-    groupName: { type: String, required: true },
-    options: [customizationOptionSchema],
-  },
-  { _id: false }
-);
-
 // Stock for each size, such as S: 5 or 32: 4
 const sizeStockSchema = new mongoose.Schema(
   {
-    size: { type: String, required: true, trim: true },
-    stock: { type: Number, default: 0, min: 0 },
+    size: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    stock: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
   },
   { _id: false }
 );
@@ -34,10 +21,10 @@ const sizeStockSchema = new mongoose.Schema(
 const productSchema = new mongoose.Schema(
   {
     // Excel product identity
-itemNumber: {
-  type: Number,
-  default: null
-},
+    itemNumber: {
+      type: Number,
+      default: null,
+    },
 
     sku: {
       type: String,
@@ -86,7 +73,7 @@ itemNumber: {
       required: true,
     },
 
-    // Customization settings from Excel
+    // Customization settings
     isCustomizable: {
       type: Boolean,
       default: false,
@@ -94,12 +81,8 @@ itemNumber: {
 
     customizationForm: {
       type: String,
+      enum: ["", "jacket", "pants", "dressShirt"],
       default: "",
-    },
-
-    customizationOptions: {
-      type: [customizationGroupSchema],
-      default: [],
     },
 
     // Product and fabric details
@@ -180,6 +163,12 @@ itemNumber: {
       min: 0,
     },
 
+    stockOneSize: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
     sizeStock: {
       type: [sizeStockSchema],
       default: [],
@@ -190,7 +179,7 @@ itemNumber: {
       trim: true,
     }],
 
-    // Images from Image 1 URL through Image 4 URL
+    // Images
     imageFolder: {
       type: String,
       default: "",

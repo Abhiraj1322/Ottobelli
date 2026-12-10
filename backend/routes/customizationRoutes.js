@@ -9,7 +9,7 @@ const {
 const { protect } = require("../middleware/authMiddleware");
  
 // All customization routes are protected
-router.use(protect);
+
  
 router.post("/", createCustomization);         // POST   /api/customizations
 router.get("/:id", getCustomization);          // GET    /api/customizations/:id

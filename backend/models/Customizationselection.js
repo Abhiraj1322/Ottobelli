@@ -1,17 +1,50 @@
 const mongoose = require("mongoose");
- 
-// Snapshot of the choices a user made in the customization form for one cart item.
+
 const customizationSelectionSchema = new mongoose.Schema(
   {
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-  
-    productId: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },
- 
-    // e.g. { "Shoulder Type": "Standard", "Lapels": "Notch", "Buttons": "Two" }
-    selections: { type: Map, of: String, required: true },
+    // Logged-in customer
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    // Product being customized
+    productId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Product",
+      required: true,
+    },
+
+    // Customer's selected customization options
+    selections: {
+      type: Map,
+      of: mongoose.Schema.Types.Mixed,
+      required: true,
+    },
+
+    // Total additional customization cost
+    customizationPrice: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    // Optional customer-friendly name
+    customizationName: {
+      type: String,
+      default: "",
+      trim: true,
+    },
   },
   { timestamps: true }
 );
- 
-module.exports = mongoose.model("CustomizationSelection", customizationSelectionSchema);
- 
+
+customizationSelectionSchema.index({
+  userId: 1,
+  createdAt: -1,
+});
+module.exports = mongoose.model(
+  "CustomizationSelection",
+  customizationSelectionSchema
+);
