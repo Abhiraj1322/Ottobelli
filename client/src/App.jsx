@@ -30,7 +30,10 @@ import AdminOrderPage from './Pages/AdminOrderPage'
 import AdminRoute from './components/protectedroute/AdminRoute'
 import CartDrawer from './components/layout/CartDrawer'
 import AccountBar from './components/account/AccountSidebar'
+import CustomizationPage from './Pages/CustomizationPage'
+
 import api from './api/axios'
+
 function App() {
   const [count, setCount] = useState(0)
   const [showCart, setShowCart] = useState(false);
@@ -96,6 +99,11 @@ const handleGoogleSuccess = async (credentialResponse) => {
 
 <Route path="/login" element={<LoginPage />} />
 <Route path="/register" element={<RegisterPage />} />
+  <Route
+  path="/customize/:productId"
+  element={<CustomizationPage/>}
+/>
+  
  <Route element={<NavbarLayout />}>
  
 <Route path='/everyday' element={<EverydayPage/>}/>
@@ -125,7 +133,6 @@ const handleGoogleSuccess = async (credentialResponse) => {
  <Route path="/account/profiles" element={
           <ProtectedRoute><ProfilesPage /></ProtectedRoute>
         } />
-
 
          <Route path="/account/profiles/:id/measurements" element={
           <ProtectedRoute><MeasurementsPage /></ProtectedRoute>

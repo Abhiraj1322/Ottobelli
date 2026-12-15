@@ -6,8 +6,7 @@ import api from "../api/axios";
 import useAuthStore from "../store/userAuthStore";
 import useCartStore from "../store/userCartStore";
 import useFavoritesStore from "../store/favoritesStore";
-import CustomizationModal from "../components/modals/CustomizationModal";
-import ProfileSelectorModal from "../components/modals/ProfileSelectorModal";
+
 
 const ProductPage = ({onOpenCart,onOpenAccount}) => {
   const { slug } = useParams();
@@ -25,8 +24,7 @@ const ProductPage = ({onOpenCart,onOpenAccount}) => {
   // State
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [showCustomizationModal, setShowCustomizationModal] = useState(false);
-  const [showProfileModal, setShowProfileModal] = useState(false);
+  
   const [customizationId, setCustomizationId] = useState(null);
   const [additionalFee, setAdditionalFee] = useState(0);
 const [relatedProducts, setRelatedProducts] = useState([]);
@@ -111,13 +109,7 @@ const handleAddToCart = async (itemToAdd = product) => {
     console.error("Failed to add product:", error);
   }
 };
-  const handleCustomize = () => {
-    if (!isLoggedIn) {
-       onOpenAccount();
-      return;
-    }
-    setShowCustomizationModal(true);
-  };
+
 
   const handleFavorite = (productId) => {
     if (!isLoggedIn) {
@@ -131,12 +123,7 @@ const handleAddToCart = async (itemToAdd = product) => {
     }
   };
 
-  const handleCustomizationSaved = (savedCustomizationId, feeAmount) => {
-    setCustomizationId(savedCustomizationId);
-    setAdditionalFee(feeAmount);
-    setShowCustomizationModal(false);
-    setShowProfileModal(true);
-  };
+
 
   if (isLoading) {
     return (

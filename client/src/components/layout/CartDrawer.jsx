@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import useCartStore from "../../store/userCartStore";
-
+import { useNavigate } from "react-router-dom";
 const CartDrawer = ({ isOpen, onClose }) => {
   const {
     fetchCart,
@@ -63,7 +63,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
     console.log("Customize cart item:", item);
     // We'll connect your customization form here.
   };
-
+const navigate = useNavigate();
   return (
     <div
       className={`fixed inset-0 z-[200] transition-all duration-300 ${isOpen
@@ -148,19 +148,19 @@ const CartDrawer = ({ isOpen, onClose }) => {
                       <p className="mt-3 text-sm">
                         CAD ${Number(item.priceAtAdd || 0).toFixed(2)}
                       </p>
-
-                      {/* Customize only customizable products */}
-                      {product?.isCustomizable && (
-                        <button
-                          type="button"
-                          onClick={() => handleCustomize(item)}
-                          className="mt-4 inline-flex items-center bg-red-600 px-4 py-2 text-xs font-semibold tracking-[0.12em] text-white transition hover:bg-red-700"
-                        >
-                          {item.customizationSelectionId
-                            ? "EDIT CUSTOMIZATION"
-                            : "CUSTOMIZE"}
-                        </button>
-                      )}
+{/* Customize only customizable products */}
+{product?.isCustomizable && (
+  <button
+    type="button"
+    onClick={() => navigate(`/customize/${product._id}`)}
+    className="mt-4 inline-flex items-center bg-red-600 px-4 py-2 text-xs font-semibold tracking-[0.12em] text-white transition hover:bg-red-700"
+  >
+    {item.customizationSelectionId
+      ? "EDIT CUSTOMIZATION"
+      : "CUSTOMIZE"}
+  </button>
+)}
+                  
 
                       <button
                         type="button"
